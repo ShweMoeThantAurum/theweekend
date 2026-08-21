@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Weeknd — Concert Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141414;
+    --porcelain:#f7f5f0;
+    --porcelain-2:#efece4;
+    --cobalt:#1636ff;
+    --cobalt-10: rgba(22,54,255,0.10);
+    --muted:#7a7a76;
+    --line: rgba(20,20,20,0.12);
+    --gold:#c9a04e;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--porcelain);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit;}
+
+  .display{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee-wrap{
+    border-top:1px solid var(--ink);
+    border-bottom:1px solid var(--ink);
+    background:var(--ink);
+    color:var(--porcelain);
+    overflow:hidden;
+    white-space:nowrap;
+    position:relative;
+    padding:10px 0;
+  }
+  .marquee{
+    display:inline-flex;
+    animation: marquee 38s linear infinite;
+    will-change: transform;
+  }
+  .marquee span{
+    font-family:'Anton',sans-serif;
+    font-size:15px;
+    letter-spacing:0.08em;
+    padding:0 22px;
+    text-transform:uppercase;
+    opacity:0.9;
+  }
+  .marquee span.star::before{
+    content:"★ ";
+    color:var(--gold);
+  }
+  @keyframes marquee{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee{animation:none;}
+  }
+
+  /* ---------- Header ---------- */
+  header.hero{
+    padding: 64px 24px 32px;
+    max-width:1080px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--cobalt);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  h1.title{
+    font-size: clamp(42px, 9vw, 92px);
+    line-height:0.92;
+    margin:0 0 18px;
+  }
+  h1.title .accent{color:var(--cobalt);}
+  .lede{
+    max-width:620px;
+    font-size:16px;
+    line-height:1.6;
+    color:#3a3a37;
+  }
+  .lede strong{color:var(--ink);}
+
+  .note{
+    margin-top:22px;
+    max-width:620px;
+    font-size:13px;
+    line-height:1.6;
+    color:var(--muted);
+    border-left:2px solid var(--cobalt);
+    padding-left:14px;
+  }
+
+  /* ---------- Listen ---------- */
+  .listen{
+    max-width:1080px;
+    margin: 8px auto 0;
+    padding: 0 24px 8px;
+  }
+  .listen-card{
+    border:1px solid var(--line);
+    background:#fff;
+    display:grid;
+    grid-template-columns: 220px 1fr;
+    gap:0;
+    overflow:hidden;
+  }
+  @media (max-width:640px){
+    .listen-card{grid-template-columns:1fr;}
+  }
+  .listen-card .video{
+    aspect-ratio:16/9;
+    background:#000;
+  }
+  .listen-card .video iframe{width:100%;height:100%;border:0;display:block;}
+  .listen-copy{
+    padding:22px 24px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .listen-copy .tag{
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--cobalt);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .listen-copy p{
+    margin:0;
+    font-size:14px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    max-width:1080px;
+    margin:36px auto 0;
+    padding:0 24px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    background:var(--porcelain);
+    z-index:20;
+    padding-top:16px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--line);
+  }
+  .filters{
+    display:flex;
+    gap:8px;
+  }
+  .filter-btn{
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    font-weight:600;
+    padding:9px 16px;
+    border:1px solid var(--ink);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    border-radius:999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .filter-btn.active{
+    background:var(--ink);
+    color:var(--porcelain);
+  }
+  .search-wrap{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  #search{
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    padding:10px 14px;
+    border:1px solid var(--ink);
+    border-radius:999px;
+    background:#fff;
+    min-width:200px;
+    outline:none;
+  }
+  #search:focus{border-color:var(--cobalt);}
+
+  .progress-wrap{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .progress-track{
+    width:120px;
+    height:6px;
+    background:var(--porcelain-2);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--cobalt);
+    width:0%;
+    transition:width 0.3s ease;
+  }
+
+  /* ---------- List ---------- */
+  main{
+    max-width:1080px;
+    margin:0 auto;
+    padding:8px 24px 100px;
+  }
+  .song-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .song{
+    display:grid;
+    grid-template-columns: 40px 1fr auto auto;
+    align-items:center;
+    gap:18px;
+    padding:20px 4px;
+    border-bottom:1px solid var(--line);
+    opacity:0;
+    transform:translateY(14px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .song.revealed{opacity:1;transform:translateY(0);}
+  .song.hidden-row{display:none;}
+  .song.learned{
+    background: linear-gradient(90deg, var(--cobalt-10), transparent 40%);
+  }
+  @media (max-width:640px){
+    .song{
+      grid-template-columns: 28px 1fr;
+      grid-template-areas:
+        "num title"
+        "num meta"
+        "num actions";
+      row-gap:8px;
+    }
+    .song .idx{grid-area:num;}
+    .song .info{grid-area:title;}
+    .song .link-btn{grid-area:meta;justify-self:start;}
+    .song .check-wrap{grid-area:actions;justify-self:start;}
+  }
+
+  .idx{
+    font-family:'Anton',sans-serif;
+    font-size:14px;
+    color: var(--muted);
+  }
+  .song.starred .idx{color:var(--gold);}
+
+  .info .title-row{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .song-title{
+    font-family:'Anton',sans-serif;
+    font-size:19px;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+  .star-badge{
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:0.08em;
+    color:#8a6d1f;
+    background: rgba(201,160,78,0.18);
+    padding:3px 8px;
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+  .mood{
+    font-size:13.5px;
+    color:var(--muted);
+    margin-top:4px;
+    line-height:1.5;
+    max-width:520px;
+  }
+  .feat{
+    font-size:11.5px;
+    color:var(--cobalt);
+    font-weight:600;
+    margin-top:3px;
+  }
+
+  .link-btn{
+    font-size:12.5px;
+    font-weight:700;
+    text-decoration:none;
+    border:1px solid var(--ink);
+    padding:8px 14px;
+    border-radius:999px;
+    white-space:nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .link-btn:hover{
+    background:var(--ink);
+    color:var(--porcelain);
+  }
+
+  .check-wrap{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .checkbox{
+    width:22px;
+    height:22px;
+    border:1.5px solid var(--ink);
+    border-radius:6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .checkbox svg{
+    width:13px;height:13px;
+    opacity:0;
+    transition:opacity 0.15s ease;
+  }
+  .song.learned .checkbox{
+    background:var(--cobalt);
+    border-color:var(--cobalt);
+  }
+  .song.learned .checkbox svg{opacity:1;}
+  .check-label{
+    font-size:12px;
+    color:var(--muted);
+    font-weight:600;
+  }
+
+  .empty-state{
+    padding:60px 4px;
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  footer{
+    max-width:1080px;
+    margin:0 auto;
+    padding:30px 24px 60px;
+    font-size:12px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+  <div class="marquee-wrap">
+    <div class="marquee" id="marquee"></div>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Pre-show prep</div>
+    <h1 class="title">Know the<br><span class="accent">setlist</span> cold.</h1>
+    <p class="lede">37 tracks from your list, organized the way you'll actually use them before the show. <strong>Gold-starred rows</strong> are the ones you flagged as important — start there. Each song links straight to its official lyrics page so you can read and re-read the real thing.</p>
+    <p class="note">I can't reprint song lyrics here — that's a hard copyright line I have to hold, even for a personal study sheet. So instead: a one-line memory cue for each song's story, an official Genius link for the actual words, and a checklist to track what you've got down before the concert.</p>
+  </header>
+
+  <div class="listen">
+    <div class="listen-card">
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/1_Y6s6EHVTs" title="The Weeknd" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="listen-copy">
+        <div class="tag">Now playing</div>
+        <p>The video you linked, embedded so you can keep it running while you scroll the list below.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All 37</button>
+      <button class="filter-btn" data-filter="starred">★ Must-know</button>
+      <button class="filter-btn" data-filter="unlearned">Not learned yet</button>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="search" placeholder="Search a song…">
+    </div>
+    <div class="progress-wrap">
+      <span id="progress-label">0 / 37 learned</span>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <main>
+    <ul class="song-list" id="song-list"></ul>
+    <div class="empty-state" id="empty-state" style="display:none;">No songs match that search.</div>
+  </main>
+
+  <footer>
+    Built as a personal study aid. Full lyrics live on Genius via each song's link — this page only holds original one-line summaries, not the lyrics themselves.
+  </footer>
+
+<script>
+const SONGS = [
+  {slug:"baptized-in-fear", title:"Baptized In Fear", starred:false, mood:"A horror-tinged nightmare about being chased by an unseen shadow, caught between surrender and survival.", url:"https://genius.com/The-weeknd-baptized-in-fear-lyrics"},
+  {slug:"open-hearts", title:"Open Hearts", starred:false, mood:"Falling for someone despite swearing off vulnerability, letting old walls come down.", url:"https://genius.com/The-weeknd-open-hearts-lyrics"},
+  {slug:"wake-me-up", title:"Wake Me Up", starred:false, mood:"Lost in a numb, timeless haze, begging to be pulled back to reality by love.", url:"https://genius.com/The-weeknd-wake-me-up-lyrics"},
+  {slug:"after-hours", title:"After Hours", starred:false, mood:"Late-night longing and regret after losing someone, replaying it all on a loop.", url:"https://genius.com/The-weeknd-after-hours-lyrics"},
+  {slug:"starboy", title:"Starboy", starred:false, feat:"feat. Daft Punk", mood:"Flexing fame and wealth after fully leaving an old identity behind.", url:"https://genius.com/The-weeknd-starboy-lyrics"},
+  {slug:"heartless", title:"Heartless", starred:false, mood:"Owning his own emotional unavailability and self-destructive spiral, money and all.", url:"https://genius.com/The-weeknd-heartless-lyrics"},
+  {slug:"faith", title:"Faith", starred:false, mood:"Losing his spiritual and moral footing, barely recognizing his own reflection.", url:"https://genius.com/The-weeknd-faith-lyrics"},
+  {slug:"cry-for-me", title:"Cry For Me", starred:true, mood:"Wishing an ex grieved the relationship as hard as he does, even after it's over.", url:"https://genius.com/The-weeknd-cry-for-me-lyrics"},
+  {slug:"sao-paulo", title:"Sao Paulo", starred:false, feat:"feat. Anitta", mood:"A flirtatious, high-energy club track about chemistry and temptation.", url:"https://genius.com/The-weeknd-and-anitta-sao-paulo-lyrics"},
+  {slug:"take-my-breath", title:"Take My Breath", starred:true, mood:"Dark, seductive dance track about a risky, all-consuming attraction.", url:"https://genius.com/The-weeknd-take-my-breath-lyrics"},
+  {slug:"sacrifice", title:"Sacrifice", starred:false, mood:"Refusing to trade his freedom and nightlife for love, even when it costs him.", url:"https://genius.com/The-weeknd-sacrifice-lyrics"},
+  {slug:"how-do-i-make-you-love-me", title:"How Do I Make You Love Me?", starred:false, mood:"Trying every trick to win over someone who won't fully let him in.", url:"https://genius.com/The-weeknd-how-do-i-make-you-love-me-lyrics"},
+  {slug:"cant-feel-my-face", title:"Can't Feel My Face", starred:true, mood:"A euphoric, numbing infatuation that doubles as a drug metaphor.", url:"https://genius.com/The-weeknd-cant-feel-my-face-lyrics"},
+  {slug:"lost-in-the-fire", title:"Lost In The Fire", starred:true, feat:"feat. Gesaffelstein", mood:"Desperate not to lose someone after past mistakes nearly burned it all down.", url:"https://genius.com/The-weeknd-and-gesaffelstein-lost-in-the-fire-lyrics"},
+  {slug:"often", title:"Often", starred:true, mood:"Boastful, explicit early track about frequent hookups and self-mythologizing.", url:"https://genius.com/The-weeknd-often-lyrics"},
+  {slug:"i-was-never-there", title:"I Was Never There", starred:true, feat:"feat. Gesaffelstein", mood:"Icy detachment — vanishing from someone's life without explanation.", url:"https://genius.com/The-weeknd-and-gesaffelstein-i-was-never-there-lyrics"},
+  {slug:"the-hills", title:"The Hills", starred:true, mood:"Only showing up at his worst, admitting he's better left in the dark than truly known.", url:"https://genius.com/The-weeknd-the-hills-lyrics"},
+  {slug:"timeless", title:"Timeless", starred:false, feat:"feat. Playboi Carti", mood:"Two icons trading flexes about staying power and legacy.", url:"https://genius.com/The-weeknd-and-playboi-carti-timeless-lyrics"},
+  {slug:"rather-lie", title:"Rather Lie", starred:false, feat:"Playboi Carti feat. The Weeknd", mood:"Choosing comfortable lies over painful truths to keep a relationship alive.", url:"https://genius.com/Playboi-carti-and-the-weeknd-rather-lie-lyrics"},
+  {slug:"creeping", title:"Creeping", starred:true, feat:"Metro Boomin, The Weeknd & 21 Savage", mood:"Suspicion and heartbreak over a partner who might be unfaithful.", url:"https://genius.com/Metro-boomin-the-weeknd-and-21-savage-creepin-lyrics"},
+  {slug:"niagara-falls", title:"Niagara Falls", starred:false, mood:"Reminiscing about an old flame and the life they used to share.", url:"https://genius.com/The-weeknd-niagara-falls-lyrics"},
+  {slug:"one-of-the-girls", title:"One Of The Girls", starred:true, feat:"feat. JENNIE & Lily-Rose Depp", mood:"A dark, intense meditation on control, submission and complicated desire.", url:"https://genius.com/The-weeknd-jennie-and-lily-rose-depp-one-of-the-girls-lyrics"},
+  {slug:"stargirl-interlude", title:"Stargirl Interlude", starred:false, feat:"feat. Lana Del Rey", mood:"A dreamy, cinematic interlude about surrendering to someone who makes you shine.", url:"https://genius.com/The-weeknd-stargirl-interlude-lyrics"},
+  {slug:"out-of-time", title:"Out Of Time", starred:true, mood:"Regret over pushing love away until it's too late to fix it.", url:"https://genius.com/The-weeknd-out-of-time-lyrics"},
+  {slug:"i-feel-it-coming", title:"I Feel It Coming", starred:true, feat:"feat. Daft Punk", mood:"A smooth, disco-tinged seduction about taking things slow with someone guarded.", url:"https://genius.com/The-weeknd-i-feel-it-coming-lyrics"},
+  {slug:"die-for-you", title:"Die For You", starred:true, mood:"Total devotion despite distance and difficulty — choosing to stay anyway.", url:"https://genius.com/The-weeknd-die-for-you-lyrics"},
+  {slug:"is-there-someone-else", title:"Is There Someone Else", starred:false, mood:"Paranoid, jealous questioning of a partner's loyalty.", url:"https://genius.com/The-weeknd-is-there-someone-else-lyrics"},
+  {slug:"call-out-my-name", title:"Call Out My Name", starred:true, mood:"Grief over a relationship that never got the label he wanted.", url:"https://genius.com/The-weeknd-call-out-my-name-lyrics"},
+  {slug:"the-abyss", title:"The Abyss", starred:false, feat:"feat. Lana Del Rey", mood:"A bleak, dramatic meditation on giving up and letting everything collapse.", url:"https://genius.com/The-weeknd-and-lana-del-rey-the-abyss-lyrics"},
+  {slug:"save-your-tears", title:"Save Your Tears", starred:true, mood:"Guilt and self-blame for running from love and hurting someone who deserved better.", url:"https://genius.com/The-weeknd-save-your-tears-lyrics"},
+  {slug:"less-than-zero", title:"Less Than Zero", starred:true, mood:"Confronting his own self-worth issues and inability to be who someone needed.", url:"https://genius.com/The-weeknd-less-than-zero-lyrics"},
+  {slug:"blinding-lights", title:"Blinding Lights", starred:true, mood:"Racing through an empty city at night, desperate for connection and closeness.", url:"https://genius.com/The-weeknd-blinding-lights-lyrics"},
+  {slug:"without-a-warning", title:"Without A Warning", starred:false, mood:"Reflecting on aging and fragility, and what's left of him on stage for the fans.", url:"https://genius.com/The-weeknd-without-a-warning-lyrics"},
+  {slug:"house-of-balloons", title:"House Of Balloons / Glass Table Girls", starred:false, mood:"A hazy, hedonistic party anthem masking isolation and numbness.", url:"https://genius.com/The-weeknd-house-of-balloons-glass-table-girls-lyrics"},
+  {slug:"wicked-games", title:"Wicked Games", starred:false, mood:"Raw, desperate longing dressed up as a one-night transaction.", url:"https://genius.com/The-weeknd-wicked-games-lyrics"},
+  {slug:"moth-to-a-flame", title:"Moth To A Flame", starred:false, feat:"Swedish House Mafia feat. The Weeknd", mood:"Irresistibly drawn back to someone despite knowing it's self-destructive.", url:"https://genius.com/Swedish-house-mafia-and-the-weeknd-moth-to-a-flame-lyrics"},
+  {slug:"given-up-on-me", title:"Given Up On Me", starred:false, mood:"Confessing unreliability and self-sabotage, begging to be released from a relationship he can't fix.", url:"https://genius.com/search?q=The%20Weeknd%20Given%20Up%20On%20Me"},
+];
+
+const STORAGE_KEY = "weeknd-companion-learned";
+let learnedSet = new Set();
+let currentFilter = "all";
+let searchTerm = "";
+
+async function loadLearned(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    if(res && res.value){
+      const arr = JSON.parse(res.value);
+      learnedSet = new Set(arr);
+    }
+  }catch(e){
+    // no saved state yet, that's fine
+    learnedSet = new Set();
+  }
+}
+
+async function saveLearned(){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify([...learnedSet]), false);
+  }catch(e){
+    console.error("Could not save progress", e);
+  }
+}
+
+function buildMarquee(){
+  const el = document.getElementById("marquee");
+  const starred = SONGS.filter(s=>s.starred);
+  const list = [...starred, ...starred]; // duplicate for seamless loop
+  el.innerHTML = list.map(s => `<span class="star">${s.title}</span>`).join("");
+}
+
+function renderList(){
+  const listEl = document.getElementById("song-list");
+  const emptyEl = document.getElementById("empty-state");
+  listEl.innerHTML = "";
+
+  let visibleCount = 0;
+
+  SONGS.forEach((song, i) => {
+    const isLearned = learnedSet.has(song.slug);
+
+    let matchesFilter = true;
+    if(currentFilter === "starred") matchesFilter = song.starred;
+    if(currentFilter === "unlearned") matchesFilter = !isLearned;
+
+    const matchesSearch = song.title.toLowerCase().includes(searchTerm.toLowerCase());
+
+    const show = matchesFilter && matchesSearch;
+    if(show) visibleCount++;
+
+    const li = document.createElement("li");
+    li.className = "song" + (song.starred ? " starred" : "") + (isLearned ? " learned" : "") + (show ? "" : " hidden-row");
+    li.dataset.slug = song.slug;
+
+    li.innerHTML = `
+      <div class="idx">${String(i+1).padStart(2,"0")}</div>
+      <div class="info">
+        <div class="title-row">
+          <span class="song-title">${song.title}</span>
+          ${song.starred ? '<span class="star-badge">Must-know</span>' : ''}
+        </div>
+        ${song.feat ? `<div class="feat">${song.feat}</div>` : ''}
+        <div class="mood">${song.mood}</div>
+      </div>
+      <a class="link-btn" href="${song.url}" target="_blank" rel="noopener noreferrer">Lyrics ↗</a>
+      <div class="check-wrap" role="button" aria-pressed="${isLearned}" tabindex="0">
+        <div class="checkbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <span class="check-label">Know it</span>
+      </div>
+    `;
+
+    const checkWrap = li.querySelector(".check-wrap");
+    const toggle = async () => {
+      if(learnedSet.has(song.slug)){
+        learnedSet.delete(song.slug);
+      } else {
+        learnedSet.add(song.slug);
+      }
+      await saveLearned();
+      renderList();
+      updateProgress();
+    };
+    checkWrap.addEventListener("click", toggle);
+    checkWrap.addEventListener("keydown", (e) => {
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); toggle(); }
+    });
+
+    listEl.appendChild(li);
+  });
+
+  emptyEl.style.display = visibleCount === 0 ? "block" : "none";
+
+  requestAnimationFrame(revealVisible);
+}
+
+function updateProgress(){
+  const total = SONGS.length;
+  const learned = learnedSet.size;
+  document.getElementById("progress-label").textContent = `${learned} / ${total} learned`;
+  document.getElementById("progress-fill").style.width = `${(learned/total)*100}%`;
+}
+
+function revealVisible(){
+  const rows = document.querySelectorAll(".song:not(.hidden-row)");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.08});
+  rows.forEach(row => observer.observe(row));
+}
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.filter;
+    renderList();
+  });
+});
+
+document.getElementById("search").addEventListener("input", (e) => {
+  searchTerm = e.target.value;
+  renderList();
+});
+
+(async function init(){
+  buildMarquee();
+  await loadLearned();
+  renderList();
+  updateProgress();
+})();
+</script>
+
+</body>
+</html>
